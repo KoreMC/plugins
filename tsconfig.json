@@ -1,0 +1,20 @@
+{
+	// Every plugin's code, type-checked against Kore's typings as Kore runs it: no build, imports with or without
+	// their extensions, .ts by .js among them, and JSON.
+	"compilerOptions": {
+		"target": "ES2022",
+		"module": "ES2022",
+		"moduleResolution": "bundler",
+		"lib": ["ES2022"],
+		"types": [],
+		"strict": true,
+		"noEmit": true,
+		"allowImportingTsExtensions": true,
+		"resolveJsonModule": true,
+		"allowJs": true,
+		"checkJs": true,
+		"skipLibCheck": true
+	},
+	"include": ["plugins/**/*.ts", "plugins/**/*.mts", "plugins/**/*.cts", "plugins/**/*.js", "plugins/**/*.mjs"],
+	"exclude": ["**/node_modules"]
+}

@@ -1,0 +1,24 @@
+{
+	"name": "@kore-plugins/welcome",
+	"version": "1.0.0",
+	"description": "A Kore plugin that greets each player by name when they join, and tells everyone else they're here.",
+	"keywords": [
+		"kore-plugin",
+		"kore",
+		"minecraft",
+		"bedrock"
+	],
+	"author": "KoreMC",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/KoreMC/plugins.git",
+		"directory": "plugins/welcome"
+	},
+	"homepage": "https://github.com/KoreMC/plugins/tree/main/plugins/welcome#readme",
+	"files": [
+		"plugin.json",
+		"src",
+		"README.md"
+	]
+}

@@ -1,0 +1,59 @@
+name: Publish
+
+# The plugins merged into main, published to npm as @kore-plugins/<name> by trusted publishing: npm trusts this
+# workflow, in this repository, for each package, so no token is kept anywhere. A plugin whose version npm hasn't got
+# is published, checked first; one already there is left be, so a plugin's version is bumped to publish it. One whose
+# name isn't on npm yet waits for a maintainer to reserve it and trust this workflow (MAINTAINERS.md).
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'plugins/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: Update npm
+        run: npm install --global npm@latest
+
+      - run: npm ci
+
+      - name: Check every plugin
+        run: npm run check
+
+      - name: Publish what npm doesn't have
+        run: |
+          for dir in plugins/*/; do
+            cd "$dir"
+            name=$(node -p "require('./package.json').name")
+            version=$(node -p "require('./package.json').version")
+            if npm view "$name@$version" version > /dev/null 2>&1; then
+              echo "$name $version is on npm already"
+            elif ! npm view "$name" name > /dev/null 2>&1; then
+              echo "::warning title=$name isn't on npm yet::A maintainer reserves its name and trusts this workflow first, as MAINTAINERS.md says, then runs this workflow again."
+            # npm's view of a version just published can lag, so one it refuses as published already is passed over too.
+            elif ! npm publish --access public 2> publish.log; then
+              cat publish.log
+              grep -q "cannot publish over the previously published versions" publish.log || exit 1
+              echo "$name $version is on npm already"
+            else
+              echo "Published $name $version"
+            fi
+            rm -f publish.log
+            cd - > /dev/null
+          done

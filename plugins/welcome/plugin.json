@@ -1,0 +1,8 @@
+{
+	"id": "welcome",
+	"name": "Welcome",
+	"description": "Greets each player by name when they join, and tells everyone else they're here.",
+	"version": "1.0.0",
+	"main": "src/index.ts",
+	"authors": ["KoreMC"]
+}
