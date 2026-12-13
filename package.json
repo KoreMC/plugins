@@ -8,7 +8,8 @@
 	},
 	"devDependencies": {
 		"@kore-bds/admin": "^1.0.1",
-		"@kore-bds/core": "^1.0.1",
+		"@kore-bds/core": "^1.2.0",
+		"@kore-bds/vanilla-data": "^26.70.0",
 		"typescript": "^7.0.2"
 	}
 }

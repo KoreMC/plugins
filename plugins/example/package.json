@@ -1,0 +1,25 @@
+{
+	"name": "@kore-plugins/example",
+	"version": "1.0.0",
+	"description": "A Kore plugin to learn from and start yours with: a /kit with a cooldown, /heal, /hearts, and a welcome that counts each player's visits.",
+	"keywords": [
+		"kore-plugin",
+		"kore",
+		"minecraft",
+		"bedrock",
+		"example"
+	],
+	"author": "KoreMC",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/KoreMC/plugins.git",
+		"directory": "plugins/example"
+	},
+	"homepage": "https://github.com/KoreMC/plugins/tree/main/plugins/example#readme",
+	"files": [
+		"plugin.json",
+		"src",
+		"README.md"
+	]
+}

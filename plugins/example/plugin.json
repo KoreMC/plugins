@@ -1,0 +1,8 @@
+{
+	"id": "example",
+	"name": "Example",
+	"description": "A small survival kit that shows how a Kore plugin is written: /kit, /heal, /hearts, and a welcome that counts each player's visits.",
+	"version": "1.0.0",
+	"main": "src/index.ts",
+	"authors": ["KoreMC"]
+}
