@@ -11,7 +11,7 @@ const PLUGINS = join(ROOT, 'plugins');
 const ID = /^[a-z0-9][a-z0-9_.-]*$/;
 
 /** The modules Kore gives plugins, besides their own files. */
-const MODULES = new Set(['@kore-bds/core', '@kore-bds/admin', '@kore-bds/vanilla-data']);
+const MODULES = new Set(['@kore-bds/core', '@kore-bds/admin', '@kore-bds/ui', '@kore-bds/vanilla-data']);
 
 /** The files whose imports are checked. */
 const CODE = /\.(ts|mts|cts|js|mjs|cjs)$/;
@@ -88,7 +88,7 @@ export function check(folder) {
     for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies', 'bundleDependencies', 'bundledDependencies']) {
         const value = pkg[field];
         if (value && (Array.isArray(value) ? value.length : Object.keys(value).length)) {
-            problems.push(`package.json has ${field}: Kore gives plugins @kore-bds/core, @kore-bds/admin and @kore-bds/vanilla-data, and nothing else, so a plugin carries its own code`);
+            problems.push(`package.json has ${field}: Kore gives plugins @kore-bds/core, @kore-bds/admin, @kore-bds/ui and @kore-bds/vanilla-data, and nothing else, so a plugin carries its own code`);
         }
     }
     for (const hook of ['preinstall', 'install', 'postinstall', 'prepare', 'prepublish', 'prepublishOnly', 'prepack', 'postpack']) {
@@ -113,7 +113,7 @@ export function check(folder) {
             if (MODULES.has(specifier)) continue;
             const where = relative(ROOT, path).split(sep).join('/');
             if (!specifier.startsWith('./') && !specifier.startsWith('../')) {
-                problems.push(`${where} imports ${specifier}: a plugin imports @kore-bds/core, @kore-bds/admin, @kore-bds/vanilla-data and its own files, nothing else`);
+                problems.push(`${where} imports ${specifier}: a plugin imports @kore-bds/core, @kore-bds/admin, @kore-bds/ui, @kore-bds/vanilla-data and its own files, nothing else`);
             } else if (relative(dir, resolve(path, '..', specifier)).startsWith('..')) {
                 problems.push(`${where} imports ${specifier}, outside the plugin's folder`);
             }

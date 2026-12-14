@@ -16,7 +16,7 @@ plugins/<name>/
 
 - **`plugin.json`**: `id` is `<name>`, the folder's name: lowercase letters, digits, and `-`, `_` or `.` after the first. It has a `name`, a `description`, a `version` like `"1.0.0"`, `main`, the file it starts from, and its `authors`.
 - **`package.json`**: `name` is `@kore-plugins/<name>`, and `version` is the same as `plugin.json`'s. It needs a `description`, a `license`, `"kore-plugin"` in its `keywords`, a `repository` of `{ "type": "git", "url": "git+https://github.com/KoreMC/plugins.git", "directory": "plugins/<name>" }`, and `files` listing `plugin.json`, its code and its README.
-- **No dependencies.** Kore gives plugins `@kore-bds/core`, `@kore-bds/admin` and `@kore-bds/vanilla-data`, and their own files, and nothing else, so a plugin can't import other packages. Nor can `package.json` have install or publish scripts: what's reviewed is exactly what's published.
+- **No dependencies.** Kore gives plugins `@kore-bds/core`, `@kore-bds/admin`, `@kore-bds/ui` and `@kore-bds/vanilla-data`, and their own files, and nothing else, so a plugin can't import other packages. Nor can `package.json` have install or publish scripts: what's reviewed is exactly what's published.
 - **Small.** A plugin's files can't come to more than 5 MB.
 
 `npm install`, then `npm run check`, checks all of that, and type-checks every plugin against Kore's typings. Pull requests run it too.
