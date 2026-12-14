@@ -1,6 +1,6 @@
 # Kore plugins
 
-Reviewed plugins for [Kore](https://github.com/KoreMC/kore), the Minecraft Bedrock server. Each one is a folder in [`plugins/`](plugins), checked and read by a maintainer before it's merged, and published to npm as `@kore-plugins/<name>` straight from this repository, with a [provenance attestation](https://docs.npmjs.com/generating-provenance-statements) tying every version to the commit it was built from.
+Reviewed plugins for [Kore](https://github.com/KoreMC/kore), the Minecraft Bedrock server. Each one is a folder in [`plugins/`](plugins), checked and read by a maintainer before it's merged, and published to npm as `@kore-plugins/<name>` straight from this repository, with a [provenance attestation](https://docs.npmjs.com/generating-provenance-statements) tying each version after a plugin's first to the commit it was built from.
 
 ## Installing a plugin
 

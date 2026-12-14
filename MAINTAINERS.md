@@ -12,12 +12,14 @@ The Check workflow has already run `npm run check`. Read the code anyway: mergin
 
 ## A new plugin's first release
 
-npm only lets a package trust this repository once the package exists, so a new name takes one step on npm before it's merged, by an owner of the `kore-plugins` organization:
+npm only lets a package trust this repository once the package exists, so a new plugin's first version is published by hand, by an owner of the `kore-plugins` organization on npm. npm refuses placeholder versions, so it's the real plugin.
 
-1. On npmjs.com, open the `kore-plugins` organization, then **Packages** and **Add Package**, and add `@kore-plugins/<name>`. npm reserves it with a placeholder.
-2. On the package's **Settings**, add a trusted publisher: **GitHub Actions**, organization `KoreMC`, repository `plugins`, workflow `publish.yml`, no environment, and allow **npm publish** only.
-3. Under **Publishing access**, pick **Require two-factor authentication and disallow bypass 2fa tokens**, and save.
-4. Merge the pull request. The Publish workflow publishes it, and npm marks the trusted publisher validated. Merged first, the workflow warns that the name isn't on npm yet; do the steps above and run Publish again from the Actions tab.
+1. Merge the pull request. The Publish workflow warns that the plugin isn't on npm yet, and leaves it.
+2. From the merged `main`, in the plugin's folder, run `npm login`, then `npm publish --access public`. A new package can take a while to show on npm after it's published, while npm checks it.
+3. On the package's npm page, under **Settings**, add a trusted publisher: **GitHub Actions**, organization `KoreMC`, repository `plugins`, workflow `publish.yml`, no environment.
+4. Under **Publishing access**, pick **Require two-factor authentication and disallow bypass 2fa tokens**, and save.
+
+From then on, the workflow publishes it. The first version has no provenance attestation, as it wasn't published from here; every later one has.
 
 ## Updates
 
