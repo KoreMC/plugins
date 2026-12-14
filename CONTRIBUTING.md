@@ -4,7 +4,7 @@ Open a pull request that adds `plugins/<name>/`. Once a maintainer has read it a
 
 ## What a plugin needs
 
-`plugins/welcome` is a complete one to copy, and `plugins/example` a larger one, with commands, items, health and dynamic properties.
+`plugins/example` is a complete one to copy, with commands, events, items, health and dynamic properties.
 
 ```
 plugins/<name>/

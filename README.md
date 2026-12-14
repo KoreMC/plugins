@@ -8,11 +8,11 @@ From your server's folder, with [Node.js](https://nodejs.org) installed:
 
 ```sh
 npx kore-bds plugin search            # every plugin there is
-npx kore-bds plugin info welcome      # what one is, before installing it
-npx kore-bds plugin install welcome   # into plugins/
+npx kore-bds plugin info example      # what one is, before installing it
+npx kore-bds plugin install example   # into plugins/
 ```
 
-A bare name like `welcome` means `@kore-plugins/welcome`. Then restart the server, or run `/reload welcome` in it.
+A bare name like `example` means `@kore-plugins/example`. Then restart the server, or run `/reload example` in it.
 
 ## Plugins by anyone
 
