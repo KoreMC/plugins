@@ -12,7 +12,7 @@ npx kore-bds plugin install example
 | --- | --- | --- |
 | `/kit` | Everyone | A stone sword, 8 bread and 16 torches, once every 20 minutes. The sword has a name, lore, and its owner kept on it, so whoever else picks it up is told whose it was. |
 | `/heal [players]` | Operators | Full health, and two golden hearts on top. With no players, whoever ran it. |
-| `/hearts <players> set <hearts>` | Operators | How many hearts players can have, from 1 to 512. It lasts through deaths and restarts. |
+| `/hearts <players> set <hearts>` | Operators | How many hearts players can have, from 1 to 40, the four rows Bedrock's heart bar shows. It lasts through deaths and restarts. |
 | `/hearts <players> reset` | Operators | Back to 10 hearts. |
 
 Each player is welcomed with a title as their loading screen closes: newcomers by which player they are, counted with the world, and everyone else by how many times they've visited.

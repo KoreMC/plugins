@@ -15,6 +15,12 @@ import {
 /** The golden hearts /heal adds: two, as a golden apple gives. */
 const BONUS_ABSORPTION = 4;
 
+/**
+ * The most hearts /hearts gives: four rows, all Bedrock's heart bar shows. Kore lets a player have up to 512, but
+ * they'd see only 40 of them, and a hurt would seem to do nothing until they were down to 40.
+ */
+const MOST_HEARTS = 40;
+
 /** Who a command is about: the players it named, or whoever ran it. */
 function targets(origin: CommandOrigin, players: Player[] | undefined): Player[] {
 	if (players) return players;
@@ -58,7 +64,7 @@ export function registerHealing(commands: CommandRegistry) {
 				name: 'set',
 				mandatoryParameters: [{ name: 'hearts', type: CommandParamType.Integer }],
 				callback: (origin, players, hearts) => {
-					if (hearts < 1 || hearts > 512) return { status: CommandStatus.Failure, message: 'Hearts go from 1 to 512' };
+					if (hearts < 1 || hearts > MOST_HEARTS) return { status: CommandStatus.Failure, message: `Hearts go from 1 to ${MOST_HEARTS}, all Bedrock's heart bar shows` };
 					for (const player of players) player.getComponent(EntityComponentTypes.Health).setMaxValue(hearts * 2);
 					return { status: CommandStatus.Success, message: `${names(players)} can have ${hearts} heart${hearts === 1 ? '' : 's'}` };
 				},
